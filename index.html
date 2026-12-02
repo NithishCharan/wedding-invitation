@@ -340,6 +340,22 @@ body.noscroll{overflow:hidden}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Engagement album credit + final "contact me" card ===== */
+.album-credit{position:absolute;left:0;right:0;top:144cqw;margin:0;text-align:center;font-style:italic;font-weight:500;font-size:3.5cqw;color:var(--ink-soft);z-index:2}
+.album-credit a{color:var(--gold);font-style:normal;font-weight:600;letter-spacing:.04em;text-decoration:none;border-bottom:.2cqw solid var(--gold-soft);padding:.4cqw .2cqw}
+.credit .eb{position:absolute;left:0;right:0;top:40cqw;margin:0;text-align:center;font-weight:600;font-size:3.1cqw;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.credit h2{position:absolute;left:0;right:0;top:47cqw;margin:0;text-align:center;font-family:var(--display);font-weight:400;font-size:7cqw;line-height:1.15;color:var(--ink)}
+.credit .pitch{position:absolute;left:9cqw;right:9cqw;top:68cqw;margin:0;text-align:center;font-style:italic;font-weight:500;font-size:4cqw;line-height:1.42;color:var(--ink-soft)}
+.credit .btn{position:absolute;left:0;right:0;margin:0 auto;width:max-content;display:flex;align-items:center;gap:2.4cqw;white-space:nowrap;padding:3cqw 6.6cqw;border-radius:99cqw;border:.3cqw solid #b79a70;background:rgba(236,224,202,.85);text-decoration:none;font-size:4.8cqw;font-weight:600;color:var(--ink);box-shadow:0 .8cqw 2.2cqw rgba(120,90,40,.18)}
+.credit .btn svg{width:5cqw;height:5cqw;color:var(--gold)}
+.credit .btn:active{filter:brightness(.96)}
+.credit .ig{top:96cqw}
+.credit .ask{position:absolute;left:0;right:0;top:116cqw;margin:0;text-align:center;font-weight:600;font-size:3.1cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.credit .call{top:123cqw}
+.credit .wa{position:absolute;left:0;right:0;top:138cqw;margin:0;text-align:center;font-size:3.7cqw;font-style:italic;font-weight:500;color:var(--ink-soft)}
+.credit .wa a{color:var(--gold);font-style:normal;font-weight:600;text-decoration:none;border-bottom:.2cqw solid var(--gold-soft)}
+
 </style>
 </head>
 
@@ -479,16 +495,18 @@ body.noscroll{overflow:hidden}
      6 · PRE-WEDDING SHOOT (swipe · tap a photo to open it full size)
      Photos go in  images/prewedding/1.jpg, 2.jpg …  (see README inside)
      ====================================================================== -->
-<section class="card prewed" id="s6" aria-label="Pre-wedding shoot">
+<section class="card prewed" id="s6" aria-label="Engagement album">
   <img class="art tl a a-grow" style="left:0;top:0;width:38.5cqw;--d:.1s" src="images/floral-top-left.webp" alt="" loading="lazy" decoding="async">
   <img class="art a a-lotus" style="left:6.87cqw;bottom:.26cqw;width:61.4cqw;--d:.5s" src="images/lotus-left.webp" alt="" loading="lazy" decoding="async">
   <img class="art a a-lotus" style="left:71.3cqw;bottom:.26cqw;width:22.3cqw;--d:.9s" src="images/lotus-right.webp" alt="" loading="lazy" decoding="async">
   <div class="head a a-rise" style="top:21.5cqw;--d:.3s">
-    <h2>Pre-wedding shoot</h2>
+    <!-- <h2>Pre-wedding shoot</h2> -->
+    <h2>Engagement album</h2>
     <p class="swipehint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Swipe · tap a photo to open it</p>
   </div>
   <div class="row a a-rise" id="photoRow" style="--d:.6s"></div>
   <div class="counter" id="photoCount" style="top:137.5cqw"></div>
+  <p class="album-credit a a-fade" style="--d:1.2s">Captured by <a href="https://www.instagram.com/__samography?gwpx=bXltcGlvd244bzg3" target="_blank" rel="noopener noreferrer">__samography</a></p>
 </section>
 
 <!-- ======================================================================
@@ -547,7 +565,31 @@ body.noscroll{overflow:hidden}
   </a>
   <p class="also a a-fade" style="--d:1.6s">Sangeet &amp; Haldi · 20th December<br><a href="https://maps.app.goo.gl/9Uj4NdNS1DxH2fhu6" target="_blank" rel="noopener noreferrer">Anha FarmStay, Bonthukuntapalli ↗</a></p>
 </section>
+<!-- ======================================================================
+     PHOTOGRAPHER CREDIT + CONTACT (last card)
+     ====================================================================== -->
+<section class="card credit" id="credit" aria-label="Photography and invitations by __samography">
+  <img class="art tr a a-growr" style="right:0;top:0;width:40cqw;--d:.1s" src="images/floral-top-right.webp" alt="" loading="lazy" decoding="async">
+  <img class="art a a-lotus" style="left:6.87cqw;bottom:.26cqw;width:61.4cqw;--d:.5s" src="images/lotus-left.webp" alt="" loading="lazy" decoding="async">
+  <img class="art a a-lotus" style="left:71.3cqw;bottom:.26cqw;width:22.3cqw;--d:.9s" src="images/lotus-right.webp" alt="" loading="lazy" decoding="async">
 
+  <p class="eb a a-rise" style="--d:.4s">The eye behind the frames</p>
+  <h2 class="a a-rise" style="--d:.6s"> Photography<br>&amp; Invitations</h2>
+  <p class="pitch a a-rise" style="--d:.9s;"><a style="font-size:2em">Sumanth Burla</a></br>For Engagement, wedding stories, plus digital invitations just like this one. Do reach out</p>
+
+  <a class="btn ig a a-rise" style="--d:1.1s" href="https://www.instagram.com/__samography?gwpx=bXltcGlvd244bzg3" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+    __samography
+  </a>
+  <!-- <p class="ask a a-rise" style="--d:1.3s">Want an invitation like this?</p> -->
+  <!-- ▼▼ PUT YOUR NUMBER HERE (3 places: tel link, visible text, WhatsApp link) ▼▼ -->
+  <a class="btn call a a-rise" style="--d:1.4s" href="tel:+918125356545">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+    +91 8125 356545
+  </a>
+  <p class="wa a a-fade" style="--d:1.6s">or <a href="https://wa.me/918125356545?text=Hi%2C%20I%20saw%20Nithish%20%26%20Akhila%27s%20invitation%20and%20would%20love%20one%20like%20it" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a></p>
+  <!-- ▲▲ -->
+</section>
 <!-- falling petals (full-screen layer) -->
 <div class="petals" id="petals" aria-hidden="true"></div>
 
