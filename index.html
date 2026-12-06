@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* blessings under Ganesha */
 .ganesh .blessing{position:absolute;left:0;right:0;top:103cqw;text-align:center;text-shadow:0 0 1.4cqw rgba(251,245,230,.9)}
 .ganesh .blessing .bl-lbl{margin:0;font-style:italic;font-weight:600;font-size:3.5cqw;line-height:1.2;color:var(--ink-soft)}
-.ganesh .blessing .bl-nm{margin-top:1.6cqw;font-family:var(--display);font-weight:400;font-size:4.5cqw;line-height:1.1;color:var(--ink)}
+.ganesh .blessing .bl-nm{margin-top:1.6cqw;font-family:var(--display);font-weight:400;font-size:5cqw;line-height:1.1;color:var(--ink)}
 .ganesh .blessing .bl-and{margin:1.3cqw 0 0;font-weight:700;font-size:2.4cqw;letter-spacing:.3em;color:var(--gold)}
 .ganesh .blessing .bl-and+.bl-nm{margin-top:1.3cqw}
 .ganesh .om{position:absolute;left:0;right:0;top:15.6cqw;text-align:center;font-family:var(--deva);font-weight:600;
@@ -338,9 +338,9 @@ html:not(.js) .w{opacity:1;transform:none;filter:none}
   <!-- blessings now sit under Ganesha -->
   <div class="blessing">
     <p class="bl-lbl a a-rise" style="--d:3s">With the blessings of</p>
-    <span class="bl-nm a a-rise" style="--d:3.3s" data-fit="0.68">SATYANARAYANA</span>
+    <span class="bl-nm a a-rise" style="--d:3.3s; font-family: unset !important;" ;data-fit="0.68">SATYANARAYANA</span>
     <p class="bl-and a a-fade" style="--d:3.6s">AND</p>
-    <span class="bl-nm a a-rise" style="--d:3.8s" data-fit="0.68">LATE VENKATALAXMI</span>
+    <span class="bl-nm a a-rise" style="--d:3.8s; font-family: unset !important;" data-fit="0.68">Late VENKATALAXMI</span>
   </div>
 </section>
 
@@ -453,7 +453,7 @@ html:not(.js) .w{opacity:1;transform:none;filter:none}
 <section class="card venue-card" id="s8" aria-label="The venues">
   <img class="art tr a a-growr" style="right:0;top:0;width:14cqw;--d:.1s" src="images/vine-top-right.webp" alt="" loading="lazy" decoding="async">
   <img class="art a a-rise" style="left:0;bottom:0;width:100%;--d:.3s" src="images/brass-garden-bottom.webp" alt="" loading="lazy" decoding="async">
-  <div class="vhead a a-rise" style="--d:.4s">
+  <div class="vhead a a-rise" style="--d:.4s; margin-top: -15px">
     <p class="eb">Where to join us</p>
     <h2>The venues</h2>
     <div class="orn" aria-hidden="true"><i></i></div>
@@ -487,13 +487,10 @@ html:not(.js) .w{opacity:1;transform:none;filter:none}
       <div class="dtile"><em>DEC</em><b>25</b><span>FRI</span></div>
       <div class="tx">
         <h3 data-fit="0.98">RECEPTION</h3>
-        <!-- ▼▼ EDIT: reception time, venue and (optional) map button ▼▼ -->
-        <p class="tm">Time to be announced</p>
-        <p class="pl">Venue to be announced</p>
-        <!-- ▲▲ -->
+        <p class="tm"><b>7:00 PM</b></p>
+        <p class="pl">V.V.R Gardens, Jagtial Road,<br> Kothapalli, Karimnagar</p>
       </div>
-      <!-- to add a map button for the reception, paste this here (put the real link in href):
-      <a class="map" href="PASTE-MAP-LINK-HERE" target="_blank" rel="noopener noreferrer" aria-label="Open the reception venue in Google Maps" title="Open in Google Maps"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span>Map</span></a> -->
+      <a class="map" href="https://maps.app.goo.gl/dDEFR3wp4dDiLMht5" target="_blank" rel="noopener noreferrer" aria-label="Open the VVR Gardens venue in Google Maps" title="Open in Google Maps"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span>Map</span></a>
     </div>
   </div>
 </section>
@@ -517,11 +514,12 @@ html:not(.js) .w{opacity:1;transform:none;filter:none}
 
   <!-- <p class="ask a a-rise" style="--d:1.3s">Want an invitation like this?</p> -->
   <!-- ▼▼ PUT YOUR NUMBER HERE (3 places: tel link, visible text, WhatsApp link) ▼▼ -->
-  <a class="btn call a a-rise" style="--d:1.4s" href="tel:+918125356545">
+  <a class="btn call a a-rise" style="--d:1.4s; margin-top: -50px" href="tel:+918125356545">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
     +91 8125 356545
   </a>
-  <p class="wa a a-fade" style="--d:1.6s">or <a href="https://wa.me/918125356545?text=Hi%2C%20I%20saw%20Nithish%20%26%20Akhila%27s%20invitation%20and%20would%20love%20one%20like%20it" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a></p>
+  <p class="wa a a-fade" style="--d:1.6s; margin-top: -50px">or <a href="https://wa.me/918125356545?text=Hi%2C%20I%20saw%20Nithish%20%26%20Akhila%27s%20invitation%20and%20would%20love%20one%20like%20it" target="_blank" rel="noopener noreferrer">message me on WhatsApp</a></p>
+  <p class="wa a a-fade" style="--d:1.6s; "></br>Special Thanks to Nithish & Akhila</p>
   <!-- ▲▲ -->
 </section>
 
