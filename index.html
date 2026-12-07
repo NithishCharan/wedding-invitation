@@ -319,6 +319,25 @@ html:not(.js) .w{opacity:1;transform:none;filter:none}
 .credit .call{top:123cqw}
 .credit .wa{position:absolute;left:0;right:0;top:138cqw;margin:0;text-align:center;font-size:3.7cqw;font-style:italic;font-weight:500;color:var(--ink-soft)}
 .credit .wa a{color:var(--gold);font-style:normal;font-weight:600;text-decoration:none;border-bottom:.2cqw solid var(--gold-soft)}
+
+/* ===== Celebrations: bigger cards + bigger text (added at the very end of <style>) ===== */
+.celeb .head{top:19.5cqw!important}                                  /* heading a little higher to make room */
+.celeb .row{top:33cqw;padding:3cqw 18cqw 4cqw;scroll-padding:0 18cqw}  /* card centred, next card peeks in */
+.celeb .item{width:64cqw}                                           /* card width: was 60cqw */
+#celebDots{top:172.5cqw!important}                                  /* dots follow the taller row */
+.celeb .item:nth-child(1) .col{top:25cqw!important}                 /* Haldi text block */
+.celeb .item:nth-child(2) .col{top:25.5cqw!important}               /* Sangeet text block */
+.ev .day{font-size:10.6cqw}
+.ev .mon{font-size:3.5cqw}
+.ev .tag{margin-top:4cqw;font-size:4.2cqw;max-width:54cqw!important}
+.ev .title{margin-top:4.2cqw;font-size:11.6cqw}
+.ev .when{margin-top:4.6cqw;font-size:4.3cqw}
+.ev .dress{font-size:4.1cqw;max-width:56cqw}
+.ev .where{font-size:4.5cqw}
+.theme{margin-top:3cqw}
+.pill{padding:1.7cqw 3.8cqw;font-size:3.5cqw}
+.theme small{font-size:3.7cqw}
+
 </style>
 </head>
 
@@ -759,65 +778,81 @@ photoRow.dataset.noauto='1';
 new MutationObserver(()=>{ if(loadedPhotos>0) delete photoRow.dataset.noauto; }).observe(photoRow,{childList:true,subtree:true});
 
 /* ---------- BACKGROUND MUSIC ----------
-   Browsers do not allow sound before the guest touches the page, so: we try to start the
-   music the moment the page loads, and if the browser blocks it, it starts on the guest's
-   very first tap. The button then turns it off / on. */
+   iPhone / Safari rules:
+   - sound can only start from a real TAP (scrolling/swiping does not count)
+   - the file is NOT pre-loaded, so the page can't tell if it exists until play() is called
+   - volume can't be changed from code (always full volume)
+   So: the music button is ALWAYS visible (it pulses until the music starts), we try to start the
+   music when the page loads, and the first TAP anywhere - or a tap on the button - starts it. */
 (function(){
   const audio=$('#bgm'), btn=$('#music'), tip=$('#musicTip');
   if(!audio||!btn) return;
-  const sources=$$('#bgm source'); let fadeT=null, playing=false, waiting=false, userOff=false, resumeAfterHidden=false, tipT=null;
+  let playing=false, waiting=false, starting=false, userOff=false, resumeAfterHidden=false, tipAuto=false, fadeT=null, tipT=null;
+  btn.hidden=false;                                    // never hide it just because the phone has not loaded the file yet
 
   function ui(){
     btn.classList.toggle('on',playing); btn.classList.toggle('wait',waiting&&!playing);
     btn.setAttribute('aria-pressed',playing?'true':'false');
     btn.setAttribute('aria-label',playing?'Turn music off':'Turn music on');
   }
-  function showTip(on){ clearTimeout(tipT); tip.classList.toggle('show',on); if(on) tipT=setTimeout(()=>tip.classList.remove('show'),7000); }
+  function showTip(on,ms){ clearTimeout(tipT); tip.classList.toggle('show',on); if(on&&ms) tipT=setTimeout(()=>tip.classList.remove('show'),ms); }
+  const setVol=v=>{ try{ audio.volume=v; }catch(e){} };              // iPhone ignores this - harmless
   function fade(to,ms,done){
-    clearInterval(fadeT); const from=audio.volume, t0=performance.now();
-    if(ms<=0){ audio.volume=to; done&&done(); return; }
-    fadeT=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); audio.volume=Math.max(0,Math.min(1,from+(to-from)*k)); if(k>=1){ clearInterval(fadeT); done&&done(); } },40);
+    clearInterval(fadeT);
+    if(ms<=0){ setVol(to); done&&done(); return; }
+    const from=audio.volume, t0=performance.now();
+    fadeT=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); setVol(Math.max(0,Math.min(1,from+(to-from)*k))); if(k>=1){ clearInterval(fadeT); done&&done(); } },40);
   }
   function start(){
-    audio.volume=0;
-    const p=audio.play();
-    return (p&&p.then?p:Promise.resolve()).then(()=>{
-      playing=true; waiting=false; showTip(false); ui(); fade(CONFIG.musicVolume,CONFIG.musicFadeInMs); removeGesture();
+    if(starting) return;
+    starting=true; setVol(0);
+    let p; try{ p=audio.play(); }catch(e){ p=Promise.reject(e); }
+    Promise.resolve(p).then(()=>{
+      playing=true; waiting=false; ui(); showTip(false); fade(CONFIG.musicVolume,CONFIG.musicFadeInMs);
     }).catch(err=>{
-      if(err&&err.name==='NotAllowedError'){ waiting=true; ui(); setTimeout(()=>{ if(waiting&&!btn.hidden) showTip(true); },1200); }
-      else { btn.hidden=true; }                     // no music file found
-    });
+      playing=false; waiting=true; setVol(CONFIG.musicVolume); ui();   // blocked (or not ready yet): wait for the next tap
+      if(!tipAuto){ tipAuto=true; setTimeout(()=>{ if(waiting&&!btn.hidden) showTip(true,12000); },1200); }
+      if(err&&err.name==='NotSupportedError') console.warn('The music file could not be played - check music/music.mp3');
+    }).then(()=>{ starting=false; });
   }
   function stop(){ fade(0,400,()=>{ audio.pause(); }); playing=false; waiting=false; ui(); }
 
-  // first tap anywhere starts the music (only if the browser blocked the auto-start)
-  const gestureEvents=['pointerdown','touchend','click','keydown'];
+  // only a TAP unlocks sound on iPhone: 'touchend' / 'click' (not pointerdown, not touchstart, not scrolling)
   function onGesture(e){
-    if(!waiting||userOff) return;
-    if(e.target&&e.target.closest&&e.target.closest('#music')) return;   // the button handles itself
+    if(!waiting||userOff||starting) return;
+    if(e.target&&e.target.closest&&e.target.closest('#music')) return;      // the button handles itself
     start();
   }
-  function removeGesture(){ gestureEvents.forEach(t=>document.removeEventListener(t,onGesture,true)); }
-  gestureEvents.forEach(t=>document.addEventListener(t,onGesture,true));
+  ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,onGesture,true));
 
   btn.addEventListener('click',()=>{
     if(playing){ userOff=true; stop(); }
     else { userOff=false; start(); }
   });
 
-  // show the button only if a music file really exists
-  const show=()=>{ btn.hidden=false; ui(); };
-  audio.addEventListener('loadedmetadata',show);
-  audio.addEventListener('canplay',show);
-  if(sources.length) sources[sources.length-1].addEventListener('error',()=>{ if(audio.readyState===0){ btn.hidden=true; waiting=false; showTip(false); console.info('No music file found: add music/music.mp3'); } });
+  // keep the button in step with the real audio state (e.g. a phone call or Siri pauses it)
+  audio.addEventListener('playing',()=>{ playing=true; waiting=false; ui(); });
+  audio.addEventListener('pause',()=>{ if(!document.hidden){ playing=false; ui(); } });
 
   // pause when the guest switches app / locks the phone, resume when they come back
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){ resumeAfterHidden=playing; if(playing){ audio.pause(); } }
-    else if(resumeAfterHidden&&!userOff){ audio.play().catch(()=>{}); }
+    if(document.hidden){ resumeAfterHidden=playing; if(playing) audio.pause(); }
+    else if(resumeAfterHidden&&!userOff){
+      resumeAfterHidden=false;
+      const p=audio.play();
+      if(p&&p.catch) p.catch(()=>{ playing=false; waiting=true; ui(); showTip(true,8000); });   // needs a tap again
+    }
   });
 
-  start();                                           // try to start immediately on page load
+  // hide the button only if the music file is really missing (checks music.mp3, then the other formats)
+  (function probe(i){
+    const s=$$('#bgm source')[i];
+    if(!s){ btn.hidden=true; waiting=false; showTip(false); console.info('No music file found: add music/music.mp3'); return; }
+    fetch(s.getAttribute('src'),{method:'HEAD',cache:'no-store'}).then(r=>{ if(!r.ok) probe(i+1); }).catch(()=>{});   // network error / opened from disk: assume it is there
+  })(0);
+
+  ui();
+  start();                                             // try to start immediately on page load
 })();
 
 /* ---------- layout housekeeping ---------- */
