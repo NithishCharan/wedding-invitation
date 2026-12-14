@@ -1866,77 +1866,77 @@
     }
 
     /* Reposition photography details */
-/* =====================================================
+    /* =====================================================
    FINAL CARD: COMPACT SPACING FIX
    ===================================================== */
 
-/* Gift registry stays at the top */
-  .credit .gift-invite {
-    top: 14cqw;
-    padding: 2.5cqw 3cqw 3cqw;
-  }
+    /* Gift registry stays at the top */
+    .credit .gift-invite {
+      top: 14cqw;
+      padding: 2.5cqw 3cqw 3cqw;
+    }
 
-  /* Small gap after gift registry */
-  .credit .eb {
-    top: 61cqw;
-  }
+    /* Small gap after gift registry */
+    .credit .eb {
+      top: 61cqw;
+    }
 
-  /* Photography heading */
-  .credit h2 {
-    top: 67cqw;
-    font-size: 6.2cqw;
-    line-height: 1.12;
-  }
+    /* Photography heading */
+    .credit h2 {
+      top: 67cqw;
+      font-size: 6.2cqw;
+      line-height: 1.12;
+    }
 
-  /* Photographer details */
-  .credit .pitch {
-    top: 84cqw;
-    font-size: 3.5cqw;
-    line-height: 1.3;
-  }
+    /* Photographer details */
+    .credit .pitch {
+      top: 84cqw;
+      font-size: 3.5cqw;
+      line-height: 1.3;
+    }
 
-  /* Instagram */
-  .credit .ig {
-    top: 109cqw;
-  }
+    /* Instagram */
+    .credit .ig {
+      top: 109cqw;
+    }
 
-  /* Phone */
-  .credit .call {
-    top: 122cqw;
-  }
+    /* Phone */
+    .credit .call {
+      top: 122cqw;
+    }
 
-  /* WhatsApp */
-  .credit .wa {
-    top: 135cqw;
-    font-size: 3.2cqw;
-  }
+    /* WhatsApp */
+    .credit .wa {
+      top: 135cqw;
+      font-size: 3.2cqw;
+    }
 
-  /* Special thanks */
-.credit .thanks {
-  position: absolute;
-  top: 145cqw;
-  left: 0;
-  right: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-family: var(--text);
-  font-size: 3cqw;
-  font-style: italic;
-  font-weight: 500;
-  color: var(--gold);
-  z-index: 5;
-}
+    /* Special thanks */
+    .credit .thanks {
+      position: absolute;
+      top: 145cqw;
+      left: 0;
+      right: 0;
+      width: 100%;
+      margin: 0;
+      text-align: center;
+      font-family: var(--text);
+      font-size: 3cqw;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+      z-index: 5;
+    }
 
-  /* Keep content above decorative flowers */
-  .credit .eb,
-  .credit h2,
-  .credit .pitch,
-  .credit .btn,
-  .credit .wa,
-  .credit .thanks {
-    z-index: 3;
-  }
+    /* Keep content above decorative flowers */
+    .credit .eb,
+    .credit h2,
+    .credit .pitch,
+    .credit .btn,
+    .credit .wa,
+    .credit .thanks {
+      z-index: 3;
+    }
   </style>
 </head>
 
@@ -2616,15 +2616,21 @@
 
       // ---- play (must be called directly inside a tap on iPhone) ----
       function startPlay(fromTap) {
-        var p;
-        try { p = audio.play(); } catch (e) { toast('Music: ' + e.name); return; }
-        if (p && p.catch) {
-          p.catch(function (err) {
-            playing = false;
-            update();
-            if (!userOff) hint.style.display = 'block';
-            if (fromTap) toast('Music blocked: ' + err.name + ' - ' + err.message);
-          });
+        try {
+          var p = audio.play();
+
+          if (p && p.catch) {
+            p.catch(function (err) {
+              playing = false;
+              update();
+
+              // Silently ignore playback errors
+              // No error messages shown to guests
+            });
+          }
+        } catch (e) {
+          playing = false;
+          update();
         }
       }
 
